@@ -64,13 +64,16 @@ const PRODUCTS = [
     playlists: { "康軒版": "PLKHqRb2SM4i4vRegtllCqo6qZp2mAiXmq", "南一版": "PLKHqRb2SM4i4g1pKcM1YMDDhbt0IKRg-U", "翰林版": "PLKHqRb2SM4i5oqIDzCyCmTv0prwFBVQW-" },
   },
   {
-    id: "p6b", cat: "elem-math", title: "小六數學（下）", price: 1000, soldOut: true, hot: false,
+    id: "p6b", cat: "elem-math", title: "小六數學（下）", price: 1400, soldOut: false, hot: false,
     image: "p6b.webp",
-    photos: 1,
+    photos: 4,
+    fullAnswers: true,
     desc: [
+      "新改版：增加附詳解的解答本。",
       "結帳時請選擇學校使用的版本（康軒／南一／翰林）。",
+      "新版對應的 YouTube 影片陸續更新中。",
     ],
-    note: "康軒、南一、翰林三個版本，108 課綱。",
+    note: "新改版，附詳解解答本。康軒、南一、翰林三個版本可選，108 課綱。",
     playlists: { "康軒版": "PLKHqRb2SM4i6a3Ze4OdOQUKHi4npsAYDv", "南一版": "PLKHqRb2SM4i4rI85-s1PP8FfFPpH8U_24", "翰林版": "PLKHqRb2SM4i52nCgK78OyALkpIZBCi_sM" },
   },
 

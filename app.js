@@ -140,7 +140,7 @@
       ? `<div class="thumbs">${imgs.map((src, i) => `<button class="thumb${i ? "" : " on"}" data-i="${i}" aria-label="第 ${i + 1} 張"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>`
       : "";
     const common = p.cat === "other" ? [] : p.id.startsWith("bio") ? COMMON_BIO : COMMON_BOOK;
-    const bullets = [...(p.desc || []), ...common].map((t) => `<li>${esc(t)}</li>`).join("");
+    const bullets = [...(p.desc || []), ...common.filter((t) => !(p.fullAnswers && t.startsWith("講義只提供簡答")))].map((t) => `<li>${esc(t)}</li>`).join("");
     const vids = Object.entries(p.playlists || {})
       .map(([label, id]) => `<a class="vid" href="${ytList(id)}" target="_blank" rel="noopener">${label ? "免費影音・" + esc(label) : "免費影音"}</a>`).join("");
     const buy = p.soldOut
