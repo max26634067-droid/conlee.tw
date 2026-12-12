@@ -64,7 +64,7 @@ const PRODUCTS = [
     playlists: { "康軒版": "PLKHqRb2SM4i4vRegtllCqo6qZp2mAiXmq", "南一版": "PLKHqRb2SM4i4g1pKcM1YMDDhbt0IKRg-U", "翰林版": "PLKHqRb2SM4i5oqIDzCyCmTv0prwFBVQW-" },
   },
   {
-    id: "p6b", cat: "elem-math", title: "小六數學（下）", price: 1400, soldOut: false, hot: false,
+    id: "p6b", cat: "elem-math", title: "小六數學（下）", price: 1200, soldOut: false, hot: false,
     image: "p6b.webp",
     photos: 4,
     fullAnswers: true,
@@ -131,7 +131,7 @@ const PRODUCTS = [
 
   // ───────── 國中自然 ─────────
   {
-    id: "bio8a", cat: "jh-sci", title: "國一生物（上）麥斯加工升級版", price: 1400, soldOut: false, hot: false,
+    id: "bio8a", cat: "jh-sci", title: "國一生物（上）麥斯加工升級版", price: 1200, soldOut: false, hot: false,
     image: "bio8a.webp",
     photos: 1,
     desc: [
@@ -143,7 +143,7 @@ const PRODUCTS = [
     playlists: {},
   },
   {
-    id: "bio8b", cat: "jh-sci", title: "國一生物（下）麥斯加工升級版", price: 1400, soldOut: false, hot: false,
+    id: "bio8b", cat: "jh-sci", title: "國一生物（下）麥斯加工升級版", price: 1200, soldOut: false, hot: false,
     image: "bio8b.webp",
     photos: 1,
     desc: [

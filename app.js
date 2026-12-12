@@ -159,7 +159,7 @@
         <ul class="pd-list">${bullets}</ul>
         ${vids ? `<h3>先看免費影音</h3><p class="small qr-note">這裡的 YouTube 影片僅供參考，詳細內容請掃描書上的 QR Code 連結觀看。</p><div class="vids">${vids}</div>` : ""}
         <div class="pd-buy">${buy}
-          ${p.soldOut ? "" : `<p class="small">所有講義都在同一個賣場，可以一次買好幾本、合併結帳，滿 NT$2,000 免運。</p>`}
+          ${p.soldOut ? "" : `<p class="small">所有講義都在同一個賣場，可以一次買好幾本、合併結帳，全館免運。</p>`}
         </div>
       </div>`;
   }
