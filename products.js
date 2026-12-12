@@ -201,15 +201,15 @@ const PRODUCTS = [
 
   // ───────── 其他 ─────────
   {
-    id: "pen", cat: "other", title: "超靜音觸控筆（電子白板用）粗頭短筆", price: 250, soldOut: false, hot: false,
+    id: "pen", cat: "other", title: "超靜音觸控筆（電子白板用）", price: 250, soldOut: true, hot: false,
     image: "pen.webp",
     photos: 7,
     desc: [
       "手工打製的大螢幕觸控筆，細端軟Q有彈性，不刮傷螢幕；粗端奈米頭，書寫流暢。",
       "相容 ViewSonic ViewBoard 等電子白板。",
-      "目前有貨的是粗頭短筆（10cm），數量很少，售完為止。",
+      "有雙頭長筆（16cm）、尖頭短筆（10cm）、粗頭短筆（10cm）三款。",
     ],
-    note: "粗頭短筆（10cm），相容 ViewSonic ViewBoard 等紅外線電子白板。",
+    note: "相容 ViewSonic ViewBoard 等紅外線電子白板，NT$250 起。",
     playlists: {},
   },
 ];

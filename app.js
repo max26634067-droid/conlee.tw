@@ -71,7 +71,7 @@
         <div class="body">
           <h3><a href="#${esc(p.id)}">${esc(p.title)}</a></h3>
           <p class="note">${esc(p.note)}</p>
-          <div class="price">${money(p.price)}</div>
+          <div class="price">${money(p.price)}${p.id === "pen" ? "<small>起</small>" : ""}</div>
           ${vidsBlock}
           <div class="actions"><a class="btn btn-line" href="#${esc(p.id)}">看照片與介紹</a>${action}</div>
         </div>
@@ -154,7 +154,7 @@
       ${thumbs}
       <div class="pd-info">
         <h2 id="pd-title">${esc(p.title)}</h2>
-        <div class="price">${money(p.price)}</div>
+        <div class="price">${money(p.price)}${p.id === "pen" ? "<small>起</small>" : ""}</div>
         <p class="note">${esc(p.note)}</p>
         <ul class="pd-list">${bullets}</ul>
         ${vids ? `<h3>先看免費影音</h3><p class="small qr-note">這裡的 YouTube 影片僅供參考，詳細內容請掃描書上的 QR Code 連結觀看。</p><div class="vids">${vids}</div>` : ""}
