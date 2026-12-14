@@ -166,3 +166,4 @@ body.pd-open{overflow:hidden}
   .brand-name{display:none}
 }
 .qr-note{margin:0}
+.qr-howto{display:block; width:100%; max-width:540px; height:auto; margin:8px 0 16px; border-radius:12px}

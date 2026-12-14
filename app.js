@@ -158,6 +158,7 @@
         <p class="note">${esc(p.note)}</p>
         <ul class="pd-list">${bullets}</ul>
         ${vids ? `<h3>先看免費影音</h3><p class="small qr-note">這裡的 YouTube 影片僅供參考，詳細內容請掃描書上的 QR Code 連結觀看。</p><div class="vids">${vids}</div>` : ""}
+        ${p.cat === "other" || ["bio8a", "bio8b", "phy10a", "geo10a"].includes(p.id) ? "" : `<h3>講義上的 QR Code 怎麼用</h3><img class="qr-howto" src="images/qr-howto.webp" alt="講義上有兩個 QR Code：線上課程用手機、電腦看，播放清單用電視看" loading="lazy" width="1080" height="1350">`}
         <div class="pd-buy">${buy}
           ${p.soldOut ? "" : `<p class="small">所有講義都在同一個賣場，可以一次買好幾本、合併結帳，全館免運。</p>`}
         </div>
