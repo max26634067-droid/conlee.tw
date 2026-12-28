@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ReCon 試用版下載｜麥斯頻道</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.dl{max-width:440px;margin:48px auto;padding:28px 24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.dl h1{margin:0 0 4px;font-size:26px}.dl p{margin:0 0 18px;color:var(--muted)}
+.dl label{display:block;font-weight:700;margin:14px 0 6px}
+.dl input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #8a968f;border-radius:10px;background:#fff;color:var(--ink)}
+.dl input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.dl button{width:100%;margin-top:20px;padding:12px;font:inherit;font-size:18px;font-weight:700;color:#fff;background:var(--green);border:0;border-radius:10px;cursor:pointer}
+.dl button:disabled{opacity:.6;cursor:default}
+#msg{min-height:1.7em;margin:14px 0 0;font-weight:700;color:var(--green)}#msg.bad{color:var(--accent-2)}
+.dl ol{margin:18px 0 0;padding:16px 0 0 1.3em;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/"><span class="logo" aria-hidden="true">麥斯</span><span class="brand-name">麥斯頻道</span></a></div></header>
+<main class="wrap">
+<form class="dl" id="f">
+<h1>ReCon 試用版下載</h1>
+<p>1.50 無手把版，Windows 10、11 用</p>
+<label for="u">帳號</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" required>
+<button id="b">下載</button>
+<p id="msg" role="status"></p>
+<ol><li>下載後在檔案上按右鍵，選「解壓縮全部」。</li><li>打開資料夾裡的 ReCon，不用安裝。</li></ol>
+</form>
+</main>
+<script>
+(function(){
+var f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('msg'),e=new TextEncoder();
+function say(t,bad){m.textContent=t;m.className=bad?'bad':''}
+f.addEventListener('submit',async function(ev){
+  ev.preventDefault();b.disabled=true;say('檢查中…');
+  try{
+    var r=await fetch('recon.bin?v=d1d117d2');if(!r.ok)throw new Error('net');
+    var d=new Uint8Array(await r.arrayBuffer());
+    var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value.trim();
+    var k=await crypto.subtle.importKey('raw',e.encode(u+'\n'+p),'PBKDF2',false,['deriveKey']);
+    k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    var z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(x){say('帳號或密碼不對，請再試一次。',true);return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'application/zip'}));a.download='ReCon_1.50無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);say('開始下載了，請看瀏覽器的下載清單。');
+  }catch(x){say('連不上網站，請檢查網路後再試一次。',true)}
+  finally{b.disabled=false}
+});
+})();
+</script>
+</body>
+</html>
