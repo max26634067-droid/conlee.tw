@@ -25,7 +25,7 @@
 <main class="wrap">
 <form class="dl" id="f">
 <h1>ReCon 和上課用 PPT</h1>
-<p>1.53 無手把版，Windows 10、11 用<br>PPT（共 6 份，約 40 MB，不用裝字型）：<br>國二數學上 翰林 4-3、第 5 章<br>國二理化上 康軒 第 6 章</p>
+<p>1.54 無手把版，Windows 10、11 用<br>PPT（共 6 份，約 40 MB，不用裝字型）：<br>國二數學上 翰林 4-3、第 5 章<br>國二理化上 康軒 第 6 章</p>
 <label for="u">帳號</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" required>
 <button id="b">下載 ReCon</button>
@@ -41,13 +41,13 @@ function say(t,bad){m.textContent=t;m.className=bad?'bad':''}
 f.addEventListener('submit',async function(ev){
   ev.preventDefault();var ppt=ev.submitter===q;b.disabled=q.disabled=true;say('檢查中…');
   try{
-    var r=await fetch(ppt?'ppt.bin?v=948ca795':'recon.bin?v=f2d5edf3');if(!r.ok)throw new Error('net');
+    var r=await fetch(ppt?'ppt.bin?v=948ca795':'recon.bin?v=ef742594');if(!r.ok)throw new Error('net');
     var d=new Uint8Array(await r.arrayBuffer());
     var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value.trim();
     var k=await crypto.subtle.importKey('raw',e.encode(u+'\n'+p),'PBKDF2',false,['deriveKey']);
     k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
     var z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(x){say('帳號或密碼不對，請再試一次。',true);return}
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'application/zip'}));a.download=ppt?'國二上_數學和理化_上課用PPT.zip':'ReCon_1.53無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'application/zip'}));a.download=ppt?'國二上_數學和理化_上課用PPT.zip':'ReCon_1.54無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},60000);say('開始下載了，請看瀏覽器的下載清單。');
   }catch(x){say('連不上網站，請檢查網路後再試一次。',true)}
   finally{b.disabled=q.disabled=false}
