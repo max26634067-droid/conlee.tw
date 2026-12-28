@@ -15,8 +15,10 @@
 .dl input:focus{outline:3px solid var(--gold);outline-offset:1px}
 .dl button{width:100%;margin-top:20px;padding:12px;font:inherit;font-size:18px;font-weight:700;color:#fff;background:var(--green);border:0;border-radius:10px;cursor:pointer}
 .dl button.ppt{margin-top:12px;color:var(--green);background:var(--paper);border:2px solid var(--green)}
+.dl h2{margin:22px 0 0;font-size:18px}
+.dl button.u{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;text-align:left;font-size:17px;color:var(--green);background:var(--paper);border:2px solid var(--green)}.dl button.u small{font-weight:400;white-space:nowrap}
 .dl button:disabled{opacity:.6;cursor:default}
-#msg{min-height:1.7em;margin:14px 0 0;font-weight:700;color:var(--green)}#msg.bad{color:var(--accent-2)}
+#msg{min-height:1.7em;margin:14px 0 0;font-weight:700;color:var(--green);position:sticky;top:8px;z-index:2;background:var(--paper);border-radius:8px}#msg.bad{color:var(--accent-2)}
 .dl ol{margin:18px 0 0;padding:16px 0 0 1.3em;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 </style>
 </head>
@@ -25,32 +27,53 @@
 <main class="wrap">
 <form class="dl" id="f">
 <h1>ReCon 和上課用 PPT</h1>
-<p>1.55 無手把版，Windows 10、11 用<br>PPT（共 7 份，約 50 MB，不用裝字型）：<br>國二數學上 翰林 4-3、第 5 章<br>國二理化上 康軒 第 6 章<br>國三地科 3-3 日地月的相對運動</p>
+<p>1.55 無手把版，Windows 10、11 用<br>上課用 PPT 分單元下載，不用裝字型</p>
 <label for="u">帳號</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" required>
 <button id="b">下載 ReCon</button>
-<button id="q" class="ppt" value="ppt">下載 PPT</button>
 <p id="msg" role="status"></p>
-<ol><li>下載後在檔案上按右鍵，選「解壓縮全部」。</li><li>ReCon：打開資料夾裡的 ReCon，不用安裝。</li><li>PPT：先按右鍵解壓縮，再打開。</li></ol>
+<!--U-->
+<h2>國二理化 康軒 第 6 章</h2>
+<button class="u" value="ppt/01.bin?v=b2b01ac8" data-n="國二理化6-1_課本_元素的探索.pptx">6-1 元素的探索・課本<small>12.2 MB</small></button>
+<button class="u" value="ppt/02.bin?v=2dcdd786" data-n="國二理化6-1_活動紀錄簿_元素的探索.pptx">6-1 元素的探索・活動紀錄簿<small>0.4 MB</small></button>
+<button class="u" value="ppt/03.bin?v=aa647da8" data-n="國二理化6-2_課本_元素週期表.pptx">6-2 元素週期表・課本<small>7.7 MB</small></button>
+<button class="u" value="ppt/04.bin?v=598bbdcf" data-n="國二理化6-2_活動紀錄簿_元素週期表.pptx">6-2 元素週期表・活動紀錄簿<small>0.5 MB</small></button>
+<button class="u" value="ppt/05.bin?v=ba510e3c" data-n="國二理化6-3_課本_化合物與原子概念.pptx">6-3 化合物與原子概念・課本<small>9.4 MB</small></button>
+<button class="u" value="ppt/06.bin?v=6e9622cd" data-n="國二理化6-3_活動紀錄簿_化合物與原子概念.pptx">6-3 化合物與原子概念・活動紀錄簿<small>1.1 MB</small></button>
+<button class="u" value="ppt/07.bin?v=ef532497" data-n="國二理化6-4_課本_分子與化學式.pptx">6-4 分子與化學式・課本<small>2.3 MB</small></button>
+<button class="u" value="ppt/08.bin?v=8f684e09" data-n="國二理化6-4_活動紀錄簿_分子與化學式.pptx">6-4 分子與化學式・活動紀錄簿<small>0.6 MB</small></button>
+<button class="u" value="ppt/09.bin?v=4e27464c" data-n="國二理化第6章_活動紀錄簿_素養和閱讀.pptx">第6章 活動紀錄簿 素養和閱讀<small>1.5 MB</small></button>
+<h2>國二數學 翰林</h2>
+<button class="u" value="ppt/10.bin?v=31c8c397" data-n="國二數學4-3_課本_應用問題.pptx">4-3 應用問題・課本<small>3.0 MB</small></button>
+<button class="u" value="ppt/11.bin?v=4d7f7151" data-n="國二數學4-3_習作_應用問題.pptx">4-3 應用問題・習作<small>0.5 MB</small></button>
+<button class="u" value="ppt/12.bin?v=b8c6f5c4" data-n="國二數學5-1_課本_統計資料處理.pptx">5-1 統計資料處理・課本<small>3.8 MB</small></button>
+<button class="u" value="ppt/13.bin?v=b672ee34" data-n="國二數學5-1_習作_統計資料處理.pptx">5-1 統計資料處理・習作<small>0.9 MB</small></button>
+<h2>國三地科</h2>
+<button class="u" value="ppt/14.bin?v=8b106ede" data-n="國三地科3-3_日地月的相對運動.pptx">3-3 日地月的相對運動<small>8.6 MB</small></button>
+<!--/U-->
+<h2>全部</h2>
+<button class="u" value="ppt.bin?v=05075a40" data-n="國中_上課用PPT.zip">一次下載全部 PPT（要解壓縮）<small>52 MB</small></button>
+<ol><li>先輸入帳號、密碼，再按要下載的檔案。</li><li>PPT：下載後直接打開。上面出現「啟用編輯」時，先按它再播放。</li><li>ReCon：在下載的檔案上按右鍵，選「解壓縮全部」，再打開裡面的 ReCon，不用安裝。</li></ol>
 </form>
 </main>
 <script>
 (function(){
-var f=document.getElementById('f'),b=document.getElementById('b'),q=document.getElementById('q'),m=document.getElementById('msg'),e=new TextEncoder();
+var f=document.getElementById('f'),b=document.getElementById('b'),B=f.querySelectorAll('button'),m=document.getElementById('msg'),e=new TextEncoder();
+function lock(v){B.forEach(function(x){x.disabled=v})}
 function say(t,bad){m.textContent=t;m.className=bad?'bad':''}
 f.addEventListener('submit',async function(ev){
-  ev.preventDefault();var ppt=ev.submitter===q;b.disabled=q.disabled=true;say('檢查中…');
+  ev.preventDefault();var s=ev.submitter||b,ppt=s!==b,n=s.getAttribute('data-n')||'';lock(true);say('下載中，請等一下…');
   try{
-    var r=await fetch(ppt?'ppt.bin?v=05075a40':'recon.bin?v=bff535f4');if(!r.ok)throw new Error('net');
+    var r=await fetch(ppt?s.value:'recon.bin?v=bff535f4');if(!r.ok)throw new Error('net');
     var d=new Uint8Array(await r.arrayBuffer());
     var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value.trim();
     var k=await crypto.subtle.importKey('raw',e.encode(u+'\n'+p),'PBKDF2',false,['deriveKey']);
     k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
     var z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(x){say('帳號或密碼不對，請再試一次。',true);return}
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'application/zip'}));a.download=ppt?'國中_上課用PPT.zip':'ReCon_1.55無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:/pptx$/.test(n)?'application/vnd.openxmlformats-officedocument.presentationml.presentation':'application/zip'}));a.download=ppt?n:'ReCon_1.55無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},60000);say('開始下載了，請看瀏覽器的下載清單。');
   }catch(x){say('連不上網站，請檢查網路後再試一次。',true)}
-  finally{b.disabled=q.disabled=false}
+  finally{lock(false)}
 });
 })();
 </script>
