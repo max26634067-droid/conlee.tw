@@ -53,6 +53,10 @@
 <button class="u" value="ppt/15.bin?v=39cf07e7" data-n="國三地科7-2_講解1到9_晝夜與四季.pptx">7-2 晝夜與四季・講解1到9<small>1.4 MB</small></button>
 <button class="u" value="ppt/16.bin?v=6855d1cb" data-n="國三地科7-3_講解1到9_日地月的相對運動.pptx">7-3 日地月的相對運動・講解1到9<small>1.7 MB</small></button>
 <!--/U-->
+<!--D-->
+<h2>國二數學 考卷詳解</h2>
+<button class="u" value="doc/01.bin?v=b118df76" data-n="國二數學4-2_考卷1和2_詳解(附QR碼).pdf">4-2 考卷❶❷詳解（附 QR Code）<small>1.1 MB</small></button>
+<!--/D-->
 <h2>全部</h2>
 <button class="u" value="ppt.bin?v=54dad804" data-n="國中_上課用PPT.zip">一次下載全部 PPT（要解壓縮）<small>59 MB</small></button>
 <ol><li>先輸入帳號、密碼，再按要下載的檔案。</li><li>PPT：下載後直接打開。上面出現「啟用編輯」時，先按它再播放。</li><li>ReCon：在下載的檔案上按右鍵，選「解壓縮全部」，再打開裡面的 ReCon，不用安裝。</li></ol>
@@ -72,7 +76,7 @@ f.addEventListener('submit',async function(ev){
     var k=await crypto.subtle.importKey('raw',e.encode(u+'\n'+p),'PBKDF2',false,['deriveKey']);
     k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:3000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
     var z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))}catch(x){say('帳號或密碼不對，請再試一次。',true);return}
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:/pptx$/.test(n)?'application/vnd.openxmlformats-officedocument.presentationml.presentation':'application/zip'}));a.download=ppt?n:'ReCon_1.55無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:/pptx$/.test(n)?'application/vnd.openxmlformats-officedocument.presentationml.presentation':/pdf$/.test(n)?'application/pdf':'application/zip'}));a.download=ppt?n:'ReCon_1.55無手把版試用.zip';document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},60000);say('開始下載了，請看瀏覽器的下載清單。');
   }catch(x){say('連不上網站，請檢查網路後再試一次。',true)}
   finally{lock(false)}
