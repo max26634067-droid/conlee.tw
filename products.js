@@ -29,6 +29,7 @@ const SHOP = {
    note      : 一句簡介
    photos    : images/g 資料夾裡的照片張數（檔名 id-1.webp、id-2.webp…）
    desc      : 介紹頁的說明，一行一句
+   videoSoon : 影片還沒公開的新書填 true；公開後刪掉這行並補 playlists
    playlists : 對應的 YouTube 播放清單 { "顯示文字": "播放清單 ID" }
 */
 const PRODUCTS = [
@@ -127,6 +128,19 @@ const PRODUCTS = [
     ],
     note: "各版本綜合編排，108 課綱。",
     playlists: { "綜合版": "PLKHqRb2SM4i7hCZ2r3E1KwDP3Y0azn-Ao" },
+  },
+  {
+    id: "m10b", cat: "jh-math", title: "國三數學（下）", price: 1400, soldOut: false, hot: false,
+    image: "m10b.webp",
+    photos: 6,
+    videoSoon: true,
+    desc: [
+      "國中數學各版本綜合編排，不論學校用哪個版本都能使用。",
+      "內容：二次函數的圖形、二次函數與極值、四分位數與盒狀圖、機率、角柱與圓柱、角錐與圓錐。",
+      "新上架講義，對應的 YouTube 影片陸續公開中。",
+    ],
+    note: "新上架，各版本綜合編排，108 課綱。",
+    playlists: {},
   },
 
   // ───────── 國中自然 ─────────

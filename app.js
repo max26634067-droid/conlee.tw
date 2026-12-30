@@ -125,6 +125,12 @@
     "講義只提供簡答，沒有詳細計算過程。",
     "影片都是 YouTube 免費公開資源，本站沒有販售線上課程。",
   ];
+  // 影片還沒公開的新書（products.js 設 videoSoon: true）
+  const COMMON_SOON = [
+    "實體精編紙本講義，書上印有「線上課程」QR Code，影片公開後掃描就能看。",
+    "講義只提供簡答，沒有詳細計算過程。",
+    "影片都是 YouTube 免費公開資源，本站沒有販售線上課程。",
+  ];
   const COMMON_BIO = ["影片都是 YouTube 免費公開資源，本站沒有販售線上課程。"];
   const BASE_TITLE = document.title;
   const pd = document.getElementById("pd");
@@ -139,7 +145,7 @@
     const thumbs = imgs.length > 1
       ? `<div class="thumbs">${imgs.map((src, i) => `<button class="thumb${i ? "" : " on"}" data-i="${i}" aria-label="第 ${i + 1} 張"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>`
       : "";
-    const common = p.cat === "other" ? [] : p.id.startsWith("bio") ? COMMON_BIO : COMMON_BOOK;
+    const common = p.cat === "other" ? [] : p.id.startsWith("bio") ? COMMON_BIO : p.videoSoon ? COMMON_SOON : COMMON_BOOK;
     const bullets = [...(p.desc || []), ...common.filter((t) => !(p.fullAnswers && t.startsWith("講義只提供簡答")))].map((t) => `<li>${esc(t)}</li>`).join("");
     const vids = Object.entries(p.playlists || {})
       .map(([label, id]) => `<a class="vid" href="${ytList(id)}" target="_blank" rel="noopener">${label ? "免費影音・" + esc(label) : "免費影音"}</a>`).join("");
@@ -158,7 +164,7 @@
         <p class="note">${esc(p.note)}</p>
         <ul class="pd-list">${bullets}</ul>
         ${vids ? `<h3>先看免費影音</h3><p class="small qr-note">這裡的 YouTube 影片僅供參考，詳細內容請掃描書上的 QR Code 連結觀看。</p><div class="vids">${vids}</div>` : ""}
-        ${p.cat === "other" || ["bio8a", "bio8b", "phy10a", "geo10a"].includes(p.id) ? "" : `<h3>講義上的 QR Code 怎麼用</h3><img class="qr-howto" src="images/qr-howto.webp?v=2" alt="講義上有兩個 QR Code：線上課程用手機、電腦看，播放清單用電視看" loading="lazy" width="1080" height="1350">`}
+        ${p.cat === "other" || ["bio8a", "bio8b", "phy10a", "geo10a", "m10b"].includes(p.id) ? "" : `<h3>講義上的 QR Code 怎麼用</h3><img class="qr-howto" src="images/qr-howto.webp?v=2" alt="講義上有兩個 QR Code：線上課程用手機、電腦看，播放清單用電視看" loading="lazy" width="1080" height="1350">`}
         <div class="pd-buy">${buy}
           ${p.soldOut ? "" : `<p class="small">所有講義都在同一個賣場，可以一次買好幾本、合併結帳，全館免運。</p>`}
         </div>
